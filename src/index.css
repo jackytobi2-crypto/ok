@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #F7F8FA;
+  --color-ink: #141923;
+  --color-ink-muted: #526071;
+  --color-border-hairline: #E4E7EC;
+  --color-accent: #1E3A8A;
+  --color-accent-hover: #172E6E;
+}
+
+@layer base {
+  html {
+    background-color: #F7F8FA;
+    color: #141923;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F4F6FA;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(30, 58, 138, 0.055), transparent 36%),
+      radial-gradient(circle at 90% 18%, rgba(180, 83, 9, 0.045), transparent 32%),
+      radial-gradient(circle at 50% 100%, rgba(30, 58, 138, 0.04), transparent 45%),
+      radial-gradient(rgba(20, 25, 35, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    background-attachment: fixed;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Correct answer feedback: crisp pop */
+@keyframes correctPop {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.018);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Incorrect answer feedback: gentle horizontal shake */
+@keyframes wrongShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-6px);
+  }
+  38% {
+    transform: translateX(5px);
+  }
+  58% {
+    transform: translateX(-3px);
+  }
+  78% {
+    transform: translateX(2px);
+  }
+}
+
+/* Smooth reveal for explanation panel & stage transitions */
+@keyframes panelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Lightweight particle burst for right answer & high-score completion */
+@keyframes burstParticle {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.35);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(-16px) translateX(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(340px) translateX(var(--drift)) rotate(var(--rot));
+  }
+}
+
+@keyframes checkDraw {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-correct-pop {
+  animation: correctPop 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-wrong-shake {
+  animation: wrongShake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-panel-enter {
+  animation: panelEnter 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-check-draw {
+  animation: checkDraw 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-burst-particle {
+  animation: burstParticle 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti-fall {
+  animation: confettiFall 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-correct-pop,
+  .animate-wrong-shake,
+  .animate-panel-enter,
+  .animate-check-draw,
+  .animate-burst-particle,
+  .animate-confetti-fall {
+    animation: none !important;
+    transition: none !important;
+  }
+}
